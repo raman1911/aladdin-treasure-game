@@ -1,79 +1,37 @@
 class Security {
 
     constructor(){
-
-        this.access1 = createInput("Code1")
+        this.access1 = createInput("")
         this.access1.position(100,90);
-        this.access1.style('background', 'white');  
 
         this.button1 = createButton('Check');
         this.button1.position(100,120);
-        this.button1.style('background', 'lightgrey');    
 
-        this.access2 = createInput("Code1")
+        this.access2 = createInput("")
         this.access2.position(700,190);
-        this.access2.style('background', 'white');  
 
         this.button2 = createButton('Check');
         this.button2.position(700,220);
-        this.button2.style('background', 'lightgrey');
 
-        this.access3 = createInput("Code1")
+        this.access3 = createInput("")
         this.access3.position(100,290);
-        this.access3.style('background', 'white');  
 
-         this.button3 = createButton('Check');
-         this.button3.position(100,320);
-         this.button3.style('background', 'lightgrey');
-        
-        // this.button3 = createInput('Check');
-        // this.button3.position(100,320);
-        // this.button3.style('background', 'lightgrey');
-    
-        // this.button3 = createButton();
-        // this.button3.position(100);
-        // this.button3.style('background', 'lightgrey');
+        this.button3 = createButton('Check');
+        this.button3.position(100,320);
 
-        // this.button3 = Button('Check');
-        // this.button3(100,320);
-        // this.button3.style('background', 'lightgrey');
+        this.button1.mousePressed(() => this.check(accessCode1, this.access1, this.button1));
+        this.button2.mousePressed(() => this.check(accessCode2, this.access2, this.button2));
+        this.button3.mousePressed(() => this.check(accessCode3, this.access3, this.button3));
     }
 
-    display(){
-
-        this.button1.mousePressed(() => {
-            if(system.authenticate(accessCode1,this.access1.value())){
-                this.button1.hide();
-                this.access1.hide();
-                score++;
-            }
-        });
-
-        this.button2.mousePressed(() => {
-            if(system.authenticate(accessCode2,this.access2.value())){
-                this.button2.hide();
-                this.access2.hide();
-                score++;
-            }
-        });
-
-        this.button3.mousePressed(() => {
-            if(system.authenticate(accessCode3,this.access3.value())){
-          
-                 this.button3.hide();
-                 this.access3.hide();
-
-                // this.button3.hide;
-                // this.access3.hide;
-
-                // this.hide();
-                // this.hide();
-
-                // this.button3.hidden();
-                // this.access3.hidden();
-                
-                score++;
-            }
-        });
+    check(code, box, button){
+        if(system.authenticate(code, box.value())){
+            box.hide();
+            button.hide();
+            score++;
+            message = "";
+        } else {
+            message = "Please Try Again!";
+        }
     }
 }
